@@ -1,0 +1,19 @@
+{
+  "name": "ai.ayvo-home.eu",
+  "files": {
+    "/": "ai.html",
+    "/anmeldung": "ai.html",
+    "/favicon.png": "assets/ayvo.png",
+    "/app.css": "app.css",
+    "/landing.css": "landing.css",
+    "/glass.css": "glass.css",
+    "/ai.css": "ai.css",
+    "/ai.js": "ai.js",
+    "/logo.png": "assets/mark.png",
+    "/figtree.woff2": "assets/figtree.woff2",
+    "/ayvo-standard.woff2": "assets/ayvo-standard.woff2"
+  },
+  "headers": {
+    "X-Robots-Tag": "noindex"
+  }
+}
