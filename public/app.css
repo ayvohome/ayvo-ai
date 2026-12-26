@@ -1520,3 +1520,30 @@ body:has(.workspace.big) { overflow: hidden; }
 @media (max-width: 640px) { .ai-form { grid-template-columns: 1fr; } .ai-msg { max-width: 94%; } }
 #acc-list .gw-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; justify-content: start; align-items: center; gap: 12px; }
 @media (max-width: 560px) { #acc-list .gw-item { grid-template-columns: auto minmax(0, 1fr); } #acc-list .gw-item > :nth-child(3) { grid-column: 2; justify-self: start; } }
+
+/* Beobachtung: Aktivitätsprotokoll, nur für den Discord Manager */
+.ob-grid { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 16px; align-items: start; }
+.ob-side, .ob-main { padding: 16px; }
+.ob-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ob-person { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 14px; padding: 10px 12px; color: var(--text); cursor: pointer; }
+.ob-person:hover { background: var(--raise); }
+.ob-person.active { background: var(--raise-2); }
+.ob-person-main { display: flex; flex-direction: column; min-width: 0; }
+.ob-person-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.ob-dot.on { background: var(--green); }
+.ob-add { display: flex; gap: 8px; margin-top: 12px; }
+.ob-add input { flex: 1; min-width: 0; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--text); }
+.ob-add input:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ob-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: start; margin-bottom: 14px; }
+.ob-head-act { display: flex; gap: 8px; flex-wrap: wrap; }
+.ob-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ob-ev { display: grid; grid-template-columns: 76px 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.ob-ev:first-child { border-top: 0; }
+.ob-ev-text { overflow-wrap: anywhere; }
+.ob-badge { justify-self: start; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--raise); color: var(--muted); white-space: nowrap; }
+.ob-badge.ob-discord { color: var(--violet); }
+.ob-badge.ob-voice { color: var(--green-text, var(--green)); }
+.ob-badge.ob-web { color: var(--fg); }
+.ob-ev time { white-space: nowrap; }
+@media (max-width: 760px) { .ob-grid { grid-template-columns: 1fr; } .ob-ev { grid-template-columns: 70px 1fr; } .ob-ev time { grid-column: 2; } }
