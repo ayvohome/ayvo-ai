@@ -30,6 +30,23 @@
     return b;
   };
 
+  /** Hinweis aus dem Panel auf websites.<domain>: steht über dem Inhalt und auf der Anmeldung, auf Seiten ohne diese Bereiche schwebt er oben. Geschlossen bleibt er weg, bis ein anderer Text kommt. */
+  async function hint() {
+    const h = await fetch('/api/site/hinweis').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const seen = () => { try { return localStorage.getItem('ayvo.hinweis'); } catch { return null; } };
+    if (!h?.text || seen() === h.text) return;
+    const show = (place) => {
+      const box = make(`<aside class="site-hint" aria-label="Hinweis"><p role="status"></p><button type="button" aria-label="Hinweis schließen">${svg('', '<path d="M18 6 6 18M6 6l12 12"/>')}</button></aside>`);
+      const p = box.querySelector('p');
+      p.textContent = h.text;
+      if (/^(https:\/\/|\/(?!\/))/.test(h.link)) p.append(' ', Object.assign(document.createElement('a'), { href: h.link, textContent: 'Mehr dazu' }));
+      box.querySelector('button').addEventListener('click', () => { for (const x of document.querySelectorAll('.site-hint')) x.remove(); try { localStorage.setItem('ayvo.hinweis', h.text); } catch { /* kommt dann beim nächsten Laden wieder */ } });
+      if (place) { box.classList.add('flow'); place.prepend(box); } else document.body.append(box);
+    };
+    const places = [...document.querySelectorAll('.shell > .content, .apply-wrap, .w-main, .login-card')];
+    places.length ? places.forEach(show) : show();
+  }
+
   // Läuft nach den defer-Skripten: Drive und Developers haben sich dann schon als eigene Seite (body.solo) gemeldet
   document.addEventListener('DOMContentLoaded', () => {
     const area = document.querySelector('.topbar .brand-label, .topbar .mt-sub, .docs-brand .wordmark + span')?.textContent.trim();
@@ -71,5 +88,6 @@
     const aiLogin = document.querySelector('.ai-login > img');
     if (aiLogin) aiLogin.replaceWith(make('<span class="login-tile" aria-hidden="true"><img src="/assets/geist.svg" alt=""></span>'));
     paint(root.dataset.theme);
+    hint();
   });
 })();
