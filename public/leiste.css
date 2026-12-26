@@ -1,0 +1,98 @@
+/* Rahmen aller Panels: Farben für Dunkel und Hell, Seitenleiste mit Geist-Logo, Anmeldung.
+   Nach den übrigen Stylesheets laden. Gehört zu web/leiste.js, das data-theme setzt und Logo und Schalter einfügt. */
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #161617; --panel: #161617; --raise: #222225; --raise-2: #2d2d31;
+  --text: #f5f5f7; --text-2: #d2d2d7; --muted: #a1a1a6; --dim: #919197;
+  --chrome: #f5f5f7; --chrome-hover: #ffffff; --on-chrome: #0b0b0d;
+  --nav: #1d1d1f; --nav-on: #3a3a3e; --code: #0b0b0d; --edge: #75757b;
+  --accent: #5b9bff; --bar-on: #1d1d1f; --bar-hover: #131314;
+  --dot-green: #34c759; --dot-orange: #ff9f0a; --dot-violet: #a58ef5; --dot-blue: #5b9bff;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #f5f5f7; --panel: #f5f5f7; --raise: #e9e9ed; --raise-2: #dedee3;
+  --fg: 29 29 31; --line: rgb(var(--fg) / 0.09); --line-strong: rgb(var(--fg) / 0.18);
+  --text: #1d1d1f; --text-2: #424245; --muted: #5f5f65; --dim: #66666c;
+  --chrome: #1d1d1f; --chrome-hover: #3a3a3e; --on-chrome: #ffffff;
+  --nav: #ffffff; --nav-on: #e2e2e7; --code: #ebebef; --edge: #85858c;
+  --green-deep: #dcf5e5; --green-hover: #c6ecd4; --green-line: #8fd0a8;
+  --green-text: #12683a; --yellow-text: #7a5200; --blue-text: #1f5a9e; --violet-text: #5a3fc0; --orange-text: #9a4218; --pink-text: #a02d6d;
+  --danger: #b3321a;
+  --accent: #0a5fd6; --bar-on: #e9e9ed; --bar-hover: #f5f5f7;
+  --dot-green: #28a745; --dot-orange: #e8850c; --dot-violet: #7c5fe0; --dot-blue: #0a5fd6;
+}
+[data-theme="dark"] .for-light, [data-theme="light"] .for-dark { display: none; }
+
+/* ---------- Logo mit Schild ---------- */
+.ayvo-mark { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ayvo-logo img, .brand .ayvo-logo img { width: 75px; height: 28px; }
+.ayvo-pill { padding: 4px 10px; border-radius: 999px; background: var(--chrome); color: var(--on-chrome); font-size: 11px; font-weight: 800; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+/* ---------- Seitenleiste ---------- */
+.ayvo-bar { display: flex; flex-direction: column; gap: 0; background: var(--bg); }
+.ayvo-bar > .ayvo-mark { flex: none; padding: 0 12px; margin-bottom: 22px; }
+.ayvo-bar .nav-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.ayvo-bar .nav-group[data-dot] > .nav-label::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.ayvo-bar .nav-more[data-dot] > .nav-label { justify-content: flex-start; }
+.nav-more > summary::after { margin-left: auto; }
+[data-dot="green"] { --dot: var(--dot-green); } [data-dot="orange"] { --dot: var(--dot-orange); } [data-dot="violet"] { --dot: var(--dot-violet); } [data-dot="blue"] { --dot: var(--dot-blue); }
+.ayvo-bar .side-nav .tab, .ayvo-bar .drive-nav .tab, .ayvo-bar .nav-help, .theme-btn:not(.theme-icon) { justify-content: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--text); font-size: 14.5px; font-weight: 600; text-align: left; transition: background-color 0.16s; }
+.ayvo-bar .tab .icon, .ayvo-bar .nav-help .icon, .theme-btn .icon { width: 19px; height: 19px; color: var(--text-2); transition: color 0.16s; }
+.ayvo-bar .side-nav .tab:hover, .ayvo-bar .drive-nav .tab:hover, .ayvo-bar .nav-help:hover, .theme-btn:not(.theme-icon):hover { background: var(--bar-hover); }
+.ayvo-bar .side-nav .tab[aria-current="page"], .ayvo-bar .drive-nav .tab[aria-current] { background: var(--bar-on); color: var(--text); }
+.ayvo-bar .tab[aria-current] .icon:first-child { color: var(--accent); }
+.ayvo-bar .tab .icon + .icon, .ayvo-bar .tab .icon:not(:first-child) { width: 14px; height: 14px; margin-left: auto; color: var(--dim); }
+.ayvo-bar .tab-count { margin-left: auto; color: var(--muted); }
+.bar-foot { position: sticky; bottom: -14px; margin-top: auto; padding: 14px 0; margin-bottom: -14px; background: var(--bg); }
+.bar-foot::before { content: ""; display: block; height: 1px; margin: 0 12px 10px; background: var(--line-strong); }
+.theme-btn { display: inline-flex; align-items: center; border: 0; background: transparent; cursor: pointer; }
+.theme-icon { justify-content: center; }
+.bar-area { display: none; }
+.topbar > .mt-chip { margin-left: auto; }
+
+@media (min-width: 901px) {
+  /* Die Leiste geht über die volle Höhe, die obere Leiste steht nur über dem Inhalt */
+  #app:not(.beta:has(.sidebar[hidden])) > .has-bar { margin-left: 244px; }
+  .has-bar .brand { display: none; }
+  .has-bar .bar-area { display: block; margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+  #app:has(.sidebar.ayvo-bar:not([hidden])) > .shell, .solo #app > .shell { display: block; padding-left: 244px; }
+  .sidebar.ayvo-bar:not([hidden]), .solo .drive:not([hidden]) > .drive-side.ayvo-bar { position: fixed; inset: 0 auto 0 0; z-index: 11; width: 244px; height: auto; padding: calc(18px + var(--safe-t)) 12px 14px max(12px, var(--safe-l)); border: 0; border-right: 1px solid var(--line); border-radius: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--raise-2) transparent; }
+  .sidebar.ayvo-bar[hidden] { display: none; }
+  .solo .drive:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .desktop #app > .shell { padding-left: 0; }
+  .desktop .sidebar.ayvo-bar { display: none; }
+}
+.solo .ayvo-bar .drive-new, .solo .ayvo-bar .drive-nav { margin-bottom: 18px; }
+@media (max-width: 900px) {
+  .ayvo-bar > .ayvo-mark { display: none; } /* steht schon in der oberen Leiste */
+  .sidebar.ayvo-bar { display: none; }
+  .shell.nav-open .sidebar.ayvo-bar { display: flex; }
+  .solo .shell.nav-open .drive:not([hidden]) > .drive-side.ayvo-bar { display: flex; }
+  .ayvo-bar .side-nav .tab, .ayvo-bar .drive-nav .tab, .theme-btn:not(.theme-icon) { min-height: 48px; font-size: 15.5px; }
+  .bottom-nav button[aria-current] .icon { color: var(--accent); }
+  .mail .topbar .ayvo-mark { display: none; } /* Platz für die Suche */
+}
+@media (max-width: 420px) { .topbar .ayvo-mark { gap: 8px; } .topbar .ayvo-logo img { width: 65px; height: 24px; } .topbar .ayvo-pill { padding: 3px 8px; font-size: 10px; letter-spacing: 0.05em; } }
+@media (prefers-reduced-motion: reduce) { .theme-btn, .theme-btn .icon { transition: none; } }
+
+/* ---------- Anmeldung: Geist auf blauer Kachel ---------- */
+.login-card:has(.login-tile) { width: min(440px, 100%); text-align: left; border: 1px solid var(--line-strong); }
+.login-tile { display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 24px; border-radius: 26px; background: #5b9bff; box-shadow: 0 6px 0 #2f6fe4; transform: rotate(-7deg); transition: transform 0.4s var(--ease); }
+.login-tile img { width: 58px; height: auto; }
+.login-card:hover .login-tile { transform: rotate(0deg); }
+.login-title { margin: 14px 0 12px; font-size: clamp(30px, 8vw, 38px); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; }
+.login-card .fine { text-align: left; }
+.ai-login .login-tile { margin-bottom: 8px; }
+
+/* ---------- Ayvo AI ---------- */
+.ai-side { background: var(--bg); margin: 0; border-radius: 0; border-right: 1px solid var(--line); }
+.ai-side > .ayvo-mark { padding: 0 10px; }
+.ai-side .theme-btn { flex: none; }
+[data-theme="light"] .ai-chats li[aria-current="true"] { background: var(--bar-on); }
+
+/* ---------- Feinheiten ---------- */
+@media (max-width: 900px) { .bar-foot { bottom: 0; margin-bottom: 0; padding-bottom: 0; } }
+@media (max-width: 480px) { .solo .topbar .me > .avatar { display: none; } } /* Platz für Team-Panel, Glocke und Abmelden */
+/* Rollenfarben kommen aus Discord und sind für dunklen Grund gemacht: in der hellen Ansicht abdunkeln */
+[data-theme="light"] .gname { color: color-mix(in oklab, var(--c1, var(--text)) 45%, #1d1d1f); }
+[data-theme="light"] .role-dot { box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.25); }
