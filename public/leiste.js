@@ -85,6 +85,16 @@
       h1.className = 'login-title';
       if (name) { h1.textContent = name.textContent; name.remove(); }
     }
+    // Panels: unter „Mit Discord anmelden“ der zweite Weg, unten in der Leiste die Einstellungen dazu (Seite /konto, src/konten.js)
+    for (const a of document.querySelectorAll('a[href^="/auth/login"]')) {
+      const goal = new URL(a.href).searchParams.get('ziel') ?? '';
+      if (a.closest('.an-step') || !['', 'mail', 'websites', 'ai', 'watch', 'meet'].includes(goal)) continue;
+      const b = make('<a class="btn btn-lg mail-login">Mit E-Mail anmelden</a>');
+      b.href = `/auth/email${goal ? `?ziel=${goal}` : ''}`;
+      if (a.classList.contains('btn-xl')) b.classList.replace('btn-lg', 'btn-xl');
+      a.after(b);
+      if (goal === '' || goal === 'mail') for (const foot of document.querySelectorAll('.bar-foot')) foot.prepend(make(`<a class="theme-btn bar-link" href="/konto">${svg('', '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3"/>')}<span>E-Mail-Anmeldung</span></a>`));
+    }
     const aiLogin = document.querySelector('.ai-login > img');
     if (aiLogin) aiLogin.replaceWith(make('<span class="login-tile" aria-hidden="true"><img src="/assets/geist.svg" alt=""></span>'));
     paint(root.dataset.theme);

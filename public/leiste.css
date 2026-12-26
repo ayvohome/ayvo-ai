@@ -83,6 +83,9 @@
 .login-title { margin: 14px 0 12px; font-size: clamp(30px, 8vw, 38px); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; }
 .login-card .fine { text-align: left; }
 .ai-login .login-tile { margin-bottom: 8px; }
+[hidden] + .mail-login { display: none; }
+.mail-login { margin-top: 10px; }
+.bar-link { text-decoration: none; }
 
 /* ---------- Ayvo AI ---------- */
 .ai-side { background: var(--bg); margin: 0; border-radius: 0; border-right: 1px solid var(--line); }
