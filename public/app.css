@@ -1547,3 +1547,10 @@ body:has(.workspace.big) { overflow: hidden; }
 .ob-badge.ob-web { color: var(--fg); }
 .ob-ev time { white-space: nowrap; }
 @media (max-width: 760px) { .ob-grid { grid-template-columns: 1fr; } .ob-ev { grid-template-columns: 70px 1fr; } .ob-ev time { grid-column: 2; } }
+
+/* E-Mail-Zugang einrichten (Rechte-Ansicht) */
+.zg-pw { display: flex; gap: 8px; }
+.zg-pw input { flex: 1; min-width: 0; }
+.zg-creds { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; }
+.zg-creds > div { display: flex; flex-direction: column; gap: 4px; background: var(--raise); border-radius: 12px; padding: 10px 14px; }
+.zg-creds code { font-size: 15px; user-select: all; }
